@@ -1579,8 +1579,11 @@ footer {
 /* ============================================================
    Responsive Breakpoints
    ============================================================ */
-@media (max-width: 1080px) {
+@media (max-width: 1380px) {
   .social-dock { display: none; }
+}
+
+@media (max-width: 1080px) {
   .hero-grid,
   .about-grid,
   .skills-layout,

@@ -600,27 +600,27 @@
       headGroup.add(lowerCurl);
     });
 
-    // Top hair dome & soft side bangs
-    const hairTop = new THREE.Mesh(new THREE.SphereGeometry(0.585, 32, 24, 0, Math.PI * 2, 0, Math.PI * 0.58), hairMat);
-    hairTop.position.set(0, 0.06, 0.0);
-    hairTop.scale.set(1.07, 1.02, 1.01);
+    // Top hair dome & soft side bangs (raised so eyes & brows stay clearly visible)
+    const hairTop = new THREE.Mesh(new THREE.SphereGeometry(0.585, 32, 24, 0, Math.PI * 2, 0, Math.PI * 0.42), hairMat);
+    hairTop.position.set(0, 0.14, -0.02);
+    hairTop.scale.set(1.07, 0.98, 1.0);
     headGroup.add(hairTop);
 
-    const bangLeft = new THREE.Mesh(new THREE.SphereGeometry(0.25, 20, 16), hairMat);
-    bangLeft.position.set(-0.22, 0.36, 0.39);
-    bangLeft.scale.set(1.25, 0.62, 0.52);
+    const bangLeft = new THREE.Mesh(new THREE.SphereGeometry(0.23, 20, 16), hairMat);
+    bangLeft.position.set(-0.24, 0.42, 0.36);
+    bangLeft.scale.set(1.22, 0.44, 0.48);
     bangLeft.rotation.z = 0.28;
     headGroup.add(bangLeft);
 
-    const bangRight = new THREE.Mesh(new THREE.SphereGeometry(0.24, 20, 16), hairMat);
-    bangRight.position.set(0.26, 0.34, 0.39);
-    bangRight.scale.set(1.18, 0.62, 0.52);
+    const bangRight = new THREE.Mesh(new THREE.SphereGeometry(0.22, 20, 16), hairMat);
+    bangRight.position.set(0.28, 0.41, 0.36);
+    bangRight.scale.set(1.16, 0.44, 0.48);
     bangRight.rotation.z = -0.34;
     headGroup.add(bangRight);
 
     // Cute terracotta hair clip
     const hairClip = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.055, 0.055), accentMat);
-    hairClip.position.set(-0.36, 0.29, 0.42);
+    hairClip.position.set(-0.36, 0.38, 0.42);
     hairClip.rotation.z = 0.35;
     hairClip.rotation.y = -0.5;
     headGroup.add(hairClip);
