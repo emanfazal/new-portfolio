@@ -1,0 +1,6 @@
+# Keep personal photo out of the repo
+assets/profile.jpg
+
+# OS files
+.DS_Store
+Thumbs.db

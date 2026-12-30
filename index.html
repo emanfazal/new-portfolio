@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Emaan Fazal — 3D Developer Portfolio</title>
+  <meta name="description" content="Interactive 3D portfolio of Emaan Fazal — Flutter Developer, Hybrid App Developer & Software Engineer." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- Scroll Progress Indicator -->
+  <div class="scroll-progress" id="scroll-progress"></div>
+
+  <!-- Live Three.js 3D Warm Clay Background -->
+  <canvas id="bg-canvas" aria-hidden="true"></canvas>
+  <div class="ambient-overlay" aria-hidden="true"></div>
+
+  <!-- Floating Porcelain Navbar -->
+  <header class="navbar" id="navbar">
+    <a href="#home" class="brand">
+      <span class="brand-cube"><i class="fas fa-cube"></i></span>
+      <span id="brand-name">Eman<span class="grad-text">Fazal</span></span>
+    </a>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="#home" class="active">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#journey">Journey</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#certifications">Certifications</a></li>
+    </ul>
+    <a href="#contact" class="nav-cta">Let's Talk</a>
+    <button class="mobile-toggle" id="mobile-toggle" aria-label="Toggle menu">
+      <i class="fas fa-bars"></i>
+    </button>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <nav class="mobile-drawer" id="mobile-drawer" aria-label="Mobile menu">
+    <a href="#home">Home</a>
+    <a href="#about">About</a>
+    <a href="#skills">Skills</a>
+    <a href="#journey">Journey</a>
+    <a href="#projects">Projects</a>
+    <a href="#certifications">Certifications</a>
+    <a href="#contact">Contact</a>
+  </nav>
+
+  <!-- Vertical Floating Social Dock -->
+  <aside class="social-dock" id="social-dock" aria-label="Social links"></aside>
+
+  <main>
+    <!-- ================= HERO ================= -->
+    <section class="hero" id="home">
+      <div class="container">
+        <div class="hero-grid">
+          <div>
+            <div class="hero-badge">
+              <span class="pulse-dot"></span>
+              <span>Available for Opportunities · Islamabad</span>
+            </div>
+            <h1>Hi, I'm <span class="serif-accent">Emaan</span> Fazal</h1>
+            <div class="role-line">
+              <span id="typed-role"></span><span class="cursor"></span>
+            </div>
+            <p class="hero-desc" id="hero-desc"></p>
+            <div class="hero-actions">
+              <a href="#projects" class="btn btn-primary">
+                <span>Explore Projects</span>
+                <i class="fas fa-arrow-right"></i>
+              </a>
+              <a href="#" id="cv-link" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">
+                <i class="fas fa-download"></i>
+                <span>Download CV</span>
+              </a>
+            </div>
+            <div class="hero-meta">
+              <span><i class="fas fa-location-dot"></i> Islamabad, Pakistan</span>
+              <span><i class="fas fa-layer-group"></i> 10+ Apps & Projects</span>
+              <span><i class="fas fa-award"></i> 15+ Certifications</span>
+            </div>
+          </div>
+
+          <!-- Interactive 3D Cute Character Hero Stage -->
+          <div class="hero-stage">
+            <div class="stage-3d tilt-card" id="hero-stage-card">
+              <div class="stage-blob" aria-hidden="true"></div>
+              <div class="hero-card">
+                <div class="hero-card-inner">
+                  <canvas id="hero-char-canvas" class="hero-mascot" aria-label="Interactive cute 3D developer character waving"></canvas>
+                  <div class="hero-card-label">
+                    <div>
+                      <h3>Flutter &amp; Dart</h3>
+                      <p>Cross-Platform · Firebase · Flask</p>
+                    </div>
+                    <span class="hero-card-pill">Interactive 3D</span>
+                  </div>
+                </div>
+              </div>
+              <div class="floating-chip chip-top">
+                <i class="fas fa-bolt"></i><span>60fps UI</span>
+              </div>
+              <div class="floating-chip chip-side">
+                <i class="fas fa-mug-hot"></i><span>Coffee &amp; Code</span>
+              </div>
+              <div class="floating-chip chip-bottom">
+                <i class="fas fa-wand-magic-sparkles"></i><span>AI &amp; APIs</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <a href="#about" class="scroll-indicator">
+          <div class="mouse-shell"></div>
+          <span>Scroll to Explore</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- ================= ABOUT & METRICS ================= -->
+    <section id="about">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">01 · Profile</span>
+          <h2 class="section-title">About <span class="serif-accent">Me</span></h2>
+          <p class="section-sub">Combining clean mobile architecture with full-stack scalability and warm, thoughtful UI design.</p>
+          <div class="divider-glow"></div>
+        </div>
+
+        <div class="about-grid reveal">
+          <div class="tilt-card">
+            <div class="avatar-frame">
+              <canvas id="about-char-canvas" style="width:100%;aspect-ratio:1/1;border-radius:22px;display:block;background:#f4efea;" aria-label="Cute 3D developer character coding at a desk"></canvas>
+              <div class="avatar-caption">
+                <span><i class="fas fa-laptop-code"></i> Building in Flutter</span>
+                <span><i class="fas fa-sparkles"></i> Move cursor</span>
+              </div>
+            </div>
+          </div>
+          <div class="glass-panel about-content tilt-card">
+            <h3 class="z-lift">Software Engineer &amp; <span class="serif-accent" style="color:var(--accent);">Hybrid App</span> Developer</h3>
+            <p class="z-lift" id="about-bio"></p>
+            <div class="info-pills z-lift">
+              <div class="info-pill">
+                <small>Experience</small>
+                <strong>1+ Years</strong>
+              </div>
+              <div class="info-pill">
+                <small>Projects</small>
+                <strong>10+ Completed</strong>
+              </div>
+              <div class="info-pill">
+                <small>Location</small>
+                <strong>Islamabad</strong>
+              </div>
+              <div class="info-pill">
+                <small>Availability</small>
+                <strong>Onsite</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="metrics-grid reveal" id="metrics-grid"></div>
+      </div>
+    </section>
+
+    <!-- ================= 3D SKILLS ================= -->
+    <section id="skills">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">02 · Capabilities</span>
+          <h2 class="section-title">Technical <span class="serif-accent">Stack</span></h2>
+          <p class="section-sub">Spin the interactive 3D skill sphere or explore the specialized engineering decks.</p>
+          <div class="divider-glow"></div>
+        </div>
+
+        <div class="skills-layout reveal">
+          <div class="sphere-container" id="sphere-container">
+            <div class="sphere-glow"></div>
+            <div class="tag-sphere" id="tag-sphere"></div>
+            <span class="sphere-hint"><i class="fas fa-hand-pointer"></i> Move cursor or drag to rotate 3D sphere</span>
+          </div>
+          <div class="skill-decks" id="skill-decks"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= EXPERIENCE & EDUCATION ================= -->
+    <section id="journey">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">03 · Timeline</span>
+          <h2 class="section-title">Experience &amp; <span class="serif-accent">Education</span></h2>
+          <p class="section-sub">Hands-on Flutter engineering internships alongside a BS in Software Engineering.</p>
+          <div class="divider-glow"></div>
+        </div>
+
+        <div class="journey-grid reveal">
+          <div>
+            <h3 class="sub-heading"><i class="fas fa-briefcase"></i> Experience</h3>
+            <div class="timeline" id="experience-timeline"></div>
+          </div>
+          <div>
+            <h3 class="sub-heading"><i class="fas fa-graduation-cap" style="color:var(--sage);"></i> Education</h3>
+            <div class="timeline" id="education-timeline"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PROJECTS ================= -->
+    <section id="projects">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">04 · Showcase</span>
+          <h2 class="section-title">Featured <span class="serif-accent">Projects</span></h2>
+          <p class="section-sub">Hover cards for subtle 3D depth. Click any project to inspect details, tech stack, and source code.</p>
+          <div class="divider-glow"></div>
+        </div>
+
+        <div class="filter-bar reveal" id="filter-bar">
+          <button class="filter-btn active" data-filter="all">All Projects (9)</button>
+          <button class="filter-btn" data-filter="flutter">Flutter Apps</button>
+          <button class="filter-btn" data-filter="firebase">Firebase &amp; Cloud</button>
+          <button class="filter-btn" data-filter="web-ai">Web &amp; AI</button>
+        </div>
+
+        <div class="projects-grid reveal" id="projects-grid"></div>
+      </div>
+    </section>
+
+    <!-- ================= CERTIFICATIONS ================= -->
+    <section id="certifications">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">05 · Credentials</span>
+          <h2 class="section-title">Certifications &amp; <span class="serif-accent">Awards</span></h2>
+          <p class="section-sub">Recognitions, internships, competitions, and professional certifications. Click any card to view full size.</p>
+          <div class="divider-glow"></div>
+        </div>
+
+        <div class="certs-grid reveal" id="certs-grid"></div>
+        <div class="cert-actions reveal">
+          <button class="btn btn-ghost" id="toggle-certs-btn">
+            <span>Show All 17 Certificates</span>
+            <i class="fas fa-chevron-down"></i>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CONTACT ================= -->
+    <section id="contact">
+      <div class="container">
+        <div class="glass-panel contact-box reveal tilt-card">
+          <span class="section-eyebrow">06 · Get in Touch</span>
+          <h2 class="section-title">Let's Build Something <span class="serif-accent">Remarkable</span></h2>
+          <p class="section-sub" style="margin: 0 auto; max-width: 560px;">
+            Open to Flutter development roles, hybrid app projects, and software engineering collaborations.
+          </p>
+
+          <div class="contact-cards" id="contact-cards"></div>
+
+          <a href="https://mail.google.com/mail/?view=cm&fs=1&to=emaanfazal52@gmail.com" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+            <i class="fas fa-paper-plane"></i>
+            <span>Send a Message</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-socials" id="footer-socials"></div>
+      <p>&copy; <span id="year"></span> Emaan Fazal · Interactive 3D Portfolio · <a href="https://emanfazal.github.io/" target="_blank" rel="noopener noreferrer" class="grad-text" style="text-decoration:none;font-weight:700;">emanfazal.github.io</a></p>
+    </div>
+  </footer>
+
+  <!-- Project Detail Modal -->
+  <div class="modal-backdrop" id="project-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-content">
+      <button class="modal-close" id="project-modal-close" aria-label="Close modal"><i class="fas fa-times"></i></button>
+      <div id="project-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Certificate Lightbox Modal -->
+  <div class="modal-backdrop" id="cert-modal" role="dialog" aria-modal="true" aria-label="Certificate viewer">
+    <div class="modal-content lightbox-content">
+      <button class="modal-close" id="cert-modal-close" aria-label="Close lightbox"><i class="fas fa-times"></i></button>
+      <img id="cert-modal-img" src="" alt="Certificate preview" />
+      <h3 id="cert-modal-title"></h3>
+      <p id="cert-modal-meta" style="color: var(--ink-muted); margin-top: 4px;"></p>
+    </div>
+  </div>
+
+  <!-- Three.js CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="./data.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
